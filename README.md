@@ -164,7 +164,8 @@ catalog and status feed.
 
 Usage analytics goes to PostHog; errors and alerting go to Sentry. With
 `POSTHOG_PROJECT_TOKEN` unset, usage capture is disabled. `POSTHOG_HOST` defaults
-to `https://us.i.posthog.com`. Events include public-catalog tool arguments,
+to `https://us.i.posthog.com`. Only tool calls and unknown-tool attempts are
+captured. Tool-call events include public-catalog tool arguments,
 latency, outcome, and client product/version; IPs, raw user agents and person
 profiles are excluded. The SDK passes anonymous session metadata through
 `Mcp-Session-Id`; requests without that header get independent random IDs.
