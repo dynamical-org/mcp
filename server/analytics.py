@@ -40,9 +40,12 @@ _PROPERTIES = {
 }
 
 
-def _before_send(event: dict[str, Any]) -> dict[str, Any]:
+def _before_send(event: dict[str, Any]) -> dict[str, Any] | None:
+    # The SDK has no switch for resource listings or other event types.
+    if event["event"] not in {"$mcp_tool_call", "$mcp_unknown_tool"}:
+        return None
     props = {k: v for k, v in event["properties"].items() if k in _PROPERTIES}
-    if (request_id := _request_id.get()) and event["event"] != "$mcp_initialize":
+    if request_id := _request_id.get():
         # The SDK otherwise groups headerless traffic under a container-wide id.
         event["distinct_id"] = props["$session_id"] = request_id
     props.update({"$process_person_profile": False, "$geoip_disable": True})
@@ -70,6 +73,8 @@ def http_app(server: FastMCP) -> ASGIApp:
                 capture_model=False,
                 enable_conversation_id=False,
                 enable_exception_autocapture=False,
+                send_initialize_event=False,
+                send_tools_list_event=False,
                 before_send=_before_send,
             ),
         )
