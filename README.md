@@ -133,6 +133,8 @@ keyword/tag fields), so those carry the discoverability weight — keep the
 
 ### Distributing as a Claude Code plugin
 
+The bundled plugin points to the retired endpoint, so it can no longer connect.
+
 The registry reaches any MCP client (including plain chat). To *also* reach
 Claude Code users with a one-command install, this repo doubles as a
 single-plugin marketplace: [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)
